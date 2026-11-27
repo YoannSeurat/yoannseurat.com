@@ -3,5 +3,13 @@
 }
 
 main {
-    margin: 0 30%;
+    margin-top: 100px;
+    text-align: center;
+}
+
+section#links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
