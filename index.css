@@ -1,11 +1,31 @@
 :root {
   font-family: Arial, sans-serif;
+  cursor: default;
+}
+:root:hover #bg-zoom {
+  opacity: 1;
 }
 
 body {
   background-image: url("./background.webp");
   background-size: 500px;
   background-repeat: repeat;
+}
+body:hover #bg-zoom {
+  opacity: 0 !important;
+}
+
+#bg-zoom {
+  background: url("./background.webp");
+  background-repeat: repeat;
+  box-shadow: 0 0 10px 5px rgba(0,0,0,0.6);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 99;
+  border-radius: 10%;
+  display: block;
+  position: fixed;
+  transition: opacity .1s;
 }
 
 main {
@@ -27,4 +47,10 @@ section#links, section#content {
   flex-wrap: wrap;
   justify-content: center;
   gap: 5px;
+}
+
+@media (orientation: portrait) {
+  :root:hover #bg-zoom {
+    opacity: 0;
+  }
 }
