@@ -40,13 +40,34 @@ main {
 
   width: fit-content;
   text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-section#links, section#content {
+section {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 5px;
+}
+
+button {
+  border: 1px solid black;
+  border-radius:5px;
+  font-size: 1em;
+  background-color: rgb(243, 243, 243);
+  transition: background-color .2s;
+}
+button:hover {
+  background-color: rgb(255, 255, 255);
+  cursor: pointer;
+}
+button:active {
+  background-color: rgb(243, 243, 243);
 }
 
 @media (orientation: portrait) {

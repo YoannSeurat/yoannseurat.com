@@ -5,17 +5,18 @@ window.onload = () => {
             // source: https://codehim.com/demo/zoom-image-on-mouseover-using-javascript/
             let magnified = document.querySelector("#bg-zoom"),
                 x = e.pageX - this.offsetLeft,
-                y = e.pageY - this.offsetTop
+                y = e.pageY - this.offsetTop,
+                width = window.innerWidth/10
 
             const ZOOM = 2;
             magnified.style.backgroundSize = 500 * ZOOM + "px"
-            magnified.style.backgroundPositionX = (magnified.offsetWidth / 2 - x * ZOOM) + "px"
-            magnified.style.backgroundPositionY = (magnified.offsetHeight / 2 - y * ZOOM) + "px"
+            magnified.style.backgroundPositionX = (magnified.offsetWidth/2 - x * ZOOM) + "px"
+            magnified.style.backgroundPositionY = (magnified.offsetHeight/2 - y * ZOOM) + "px"
 
-            magnified.style.width = 200 + "px"
-            magnified.style.height = 200 + "px"
-            magnified.style.left = x - 100 + "px"
-            magnified.style.top = y - 100 + "px"
+            magnified.style.width = width + "px"
+            magnified.style.height = width + "px"
+            magnified.style.left = x - width/2 + "px"
+            magnified.style.top = y - width/2 + "px"
         }, 
         false
     );
@@ -25,4 +26,9 @@ window.onload = () => {
 
 function toggleBgZoom() {
     document.querySelector("#bg-zoom").style.opacity ^= 1 // bitwise XOR operator
+}
+
+async function copyText(value) {
+    await navigator.clipboard.writeText(value)
+    alert("Copied "+value+" to clipboard")
 }
