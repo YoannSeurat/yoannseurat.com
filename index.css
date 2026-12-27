@@ -1,6 +1,12 @@
 :root {
   font-family: Arial, sans-serif;
   cursor: default;
+  
+  --black: rgb(0, 0, 0);
+  --white: rgb(255, 255, 255);
+  --bg-white: rgb(244, 244, 244, 0.95);
+  --text-bg-white: rgb(243, 243, 243);
+  --grey: rgb(79, 79, 79);
 }
 :root:hover #bg-zoom {
   opacity: 1;
@@ -22,7 +28,7 @@ body:hover #bg-zoom {
   pointer-events: none;
   opacity: 0;
   z-index: 99;
-  border-radius: 10%;
+  border-radius: 100%;
   display: block;
   position: fixed;
   transition: opacity .1s;
@@ -35,7 +41,7 @@ main {
   margin-top: 100px;
   
   padding: 0 20px 20px;
-  background-color: rgba(226, 226, 226, 0.95);
+  background-color: var(--bg-white);
   border-radius: 12px;
 
   width: fit-content;
@@ -57,21 +63,25 @@ section {
 
 button {
   border: 1px solid black;
-  border-radius:5px;
+  border-radius: 5px;
   font-size: 1em;
-  background-color: rgb(243, 243, 243);
+  background-color: var(--text-bg-white);
   transition: background-color .2s;
 }
 button:hover {
-  background-color: rgb(255, 255, 255);
+  background-color: var(--white);
   cursor: pointer;
 }
 button:active {
-  background-color: rgb(243, 243, 243);
+  background-color: var(--text-bg-white);
+}
+
+#email-copied {
+  color: var(--grey);
 }
 
 @media (orientation: portrait) {
   :root:hover #bg-zoom {
-    opacity: 0;
+    opacity: 0 !important;
   }
 }
