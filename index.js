@@ -8,7 +8,7 @@ window.onload = () => {
                 y = e.pageY - this.offsetTop,
                 width = window.innerWidth/10
 
-            const ZOOM = 2;
+            const ZOOM = 3;
             magnified.style.backgroundSize = 500 * ZOOM + "px"
             magnified.style.backgroundPositionX = (magnified.offsetWidth/2 - x * ZOOM) + "px"
             magnified.style.backgroundPositionY = (magnified.offsetHeight/2 - y * ZOOM) + "px"
@@ -28,7 +28,11 @@ function toggleBgZoom() {
     document.querySelector("#bg-zoom").style.opacity ^= 1 // bitwise XOR operator
 }
 
-async function copyText(value) {
+async function copyText(value, id_copied) {
     await navigator.clipboard.writeText(value)
-    alert("Copied "+value+" to clipboard")
+    document.getElementById(id_copied).innerText = "Copied 👍"
+    setInterval(
+        () => { document.getElementById(id_copied).innerText = "" },
+        2000
+    )
 }
