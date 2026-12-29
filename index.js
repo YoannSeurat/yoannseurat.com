@@ -31,7 +31,7 @@ function toggleBgZoom() {
 async function copyText(value, id_copied) {
     await navigator.clipboard.writeText(value)
     document.getElementById(id_copied).innerText = "Copied 👍"
-    setInterval(
+    setTimeout(
         () => { document.getElementById(id_copied).innerText = "" },
         2000
     )
