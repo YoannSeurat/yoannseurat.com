@@ -4,9 +4,9 @@
   
   --black: rgb(0, 0, 0);
   --white: rgb(255, 255, 255);
+  --grey: rgb(79, 79, 79);
   --bg-white: rgb(244, 244, 244, 0.95);
   --text-bg-white: rgb(243, 243, 243);
-  --grey: rgb(79, 79, 79);
 }
 :root:hover #bg-zoom {
   opacity: 1;
@@ -62,9 +62,10 @@ section {
 }
 
 button {
-  border: 1px solid black;
+  border: 1px solid var(--black);
   border-radius: 5px;
   font-size: 1em;
+  font-family: inherit;
   background-color: var(--text-bg-white);
   transition: background-color .2s;
 }
